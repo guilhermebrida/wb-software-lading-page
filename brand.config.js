@@ -19,7 +19,7 @@ window.BRAND = {
   status: 'Agenda aberta para novos projetos',
 
   contact: {
-    email: 'contato@wbsoftware.com.br',
+    email: 'wb-software@outlook.com',
     whatsapp: '5551995163495' // só números, com DDI e DDD
   },
   social: [
