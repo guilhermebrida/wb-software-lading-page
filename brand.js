@@ -2,6 +2,7 @@
 (function brand() {
   const B = window.BRAND;
   const $$ = (s) => document.querySelectorAll(s);
+  document.querySelector('.logo').setAttribute('aria-label', B.name + ' — página inicial');
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   const markHtml = B.logo.image
@@ -9,7 +10,11 @@
     : `<span class="logo-mark">${esc(B.logo.left)}<i class="logo-bar" aria-hidden="true"></i>${esc(B.logo.right)}</span>`;
   const logoHtml = markHtml +
     (B.logo.word ? ` <span class="logo-word">${esc(B.logo.word).replace(/\//g, '<span class="logo-slash">/</span>')}</span>` : '');
-  $$('[data-brand="logo"]').forEach((el) => { el.innerHTML = logoHtml; });
+  $$('[data-brand="logo"]').forEach((el) => {
+    if (B.logo.image === el.querySelector('img')?.getAttribute('src') &&
+        B.logo.word === el.querySelector('.logo-word')?.textContent) return;
+    el.innerHTML = logoHtml;
+  });
   $$('[data-brand="name"]').forEach((el) => { el.textContent = B.name; });
   $$('[data-brand="tagline"]').forEach((el) => { el.textContent = B.tagline; });
   $$('[data-brand="status"]').forEach((el) => { el.textContent = B.status; });
@@ -21,14 +26,29 @@
     el.href = 'https://wa.me/' + B.contact.whatsapp; el.target = '_blank'; el.rel = 'noopener';
   });
   $$('[data-brand="social"]').forEach((el) => {
-    el.innerHTML = B.social.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--muted)">${esc(s.label)}</a>`).join('');
+    B.social.forEach(({ label, url }) => {
+      try {
+        const destination = new URL(url);
+        if (destination.protocol !== 'https:' && destination.protocol !== 'http:') return;
+        const link = document.createElement('a');
+        link.href = destination.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = label;
+        el.appendChild(link);
+      } catch {
+        // Ignora fragmentos e outros destinos sem URL absoluta.
+      }
+    });
+    el.hidden = !el.childElementCount;
   });
-  document.title = B.name + ' — Software sob medida';
 
   /* Painel (engrenagem) */
   const btn = document.getElementById('brand-toggle');
   const panel = document.getElementById('brand-panel');
-  if (B.showPanel === false) { btn.hidden = true; panel.hidden = true; return; }
+  if (B.showPanel === false) return;
+  btn.hidden = false;
+  panel.hidden = false;
   const state = window.brandState;
   const themesBox = document.getElementById('brand-themes');
   const accentBox = document.getElementById('brand-accents');
@@ -70,7 +90,6 @@
   fontSel.addEventListener('change', () => { state.display = fontSel.value; save(); });
   document.getElementById('brand-reset').onclick = () => { state.theme = B.theme; state.accent = ''; state.display = ''; save(); };
   document.getElementById('brand-export').onclick = async () => {
-    const t = B.themes[state.theme];
     const snippet = `theme: '${state.theme}'` + (state.accent ? `\n// em themes.${state.theme}.colors: accent: '${state.accent}'` : '') +
       (state.display ? `\n// em themes.${state.theme}.fonts: display: '${state.display}'` : '');
     const out = document.getElementById('brand-export-out');
@@ -81,7 +100,10 @@
   function setOpen(open) {
     panel.dataset.open = open;
     btn.setAttribute('aria-expanded', open);
-    if (open) panel.querySelector('button').focus();
+    if (open) {
+      window.loadBrandFonts(Object.values(B.themes).map((theme) => theme.fonts.display));
+      panel.querySelector('button').focus();
+    }
   }
   btn.onclick = () => setOpen(panel.dataset.open !== 'true');
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.dataset.open === 'true') { setOpen(false); btn.focus(); } });

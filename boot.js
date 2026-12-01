@@ -10,8 +10,26 @@
     'Fraunces': 'Fraunces:ital,wght@0,400;0,600;1,400',
     'JetBrains Mono': 'JetBrains+Mono:wght@400;500'
   };
-  var families = Object.keys(FONT_SPEC).map(function (f) { return 'family=' + FONT_SPEC[f]; }).join('&');
-  document.getElementById('brand-fonts').href = 'https://fonts.googleapis.com/css2?' + families + '&display=swap';
+  // As famílias do tema Tech e do logo já estão no HTML.
+  var loadedFonts = new Set(['Inter', 'JetBrains Mono', 'Montserrat']);
+  window.loadBrandFonts = function (fonts) {
+    var missing = [...new Set(fonts)].filter(function (font) {
+      return FONT_SPEC[font] && !loadedFonts.has(font);
+    });
+    if (!missing.length) return;
+
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?' + missing.sort().map(function (font) {
+      return 'family=' + FONT_SPEC[font];
+    }).join('&') + '&display=swap';
+    missing.forEach(function (font) { loadedFonts.add(font); });
+    link.addEventListener('error', function () {
+      missing.forEach(function (font) { loadedFonts.delete(font); });
+      link.remove();
+    });
+    document.head.appendChild(link);
+  };
 
   var stack = function (f, fallback) { return "'" + f + "', " + fallback; };
   window.applyBrand = function (state) {
@@ -19,6 +37,7 @@
     var c = t.colors;
     var accent = state.accent || c.accent;
     var display = state.display || t.fonts.display;
+    window.loadBrandFonts([display, t.fonts.body, t.fonts.mono, B.logo.font]);
     var serif = display === 'Instrument Serif' || display === 'Fraunces';
     var vars = {
       '--bg': c.bg, '--fg': c.fg, '--muted': c.muted, '--faint': c.faint,
@@ -47,7 +66,8 @@
 
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem('wb-brand') || '{}'); } catch (e) { saved = {}; }
-  if (B.showPanel === false) saved = {};
+  if (!saved || B.showPanel === false) saved = {};
+  if (!Object.hasOwn(B.themes, saved.theme)) saved.theme = B.theme;
   window.brandState = { theme: saved.theme || B.theme, accent: saved.accent || '', display: saved.display || '' };
   window.applyBrand(window.brandState);
 })();

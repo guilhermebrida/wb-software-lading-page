@@ -14,7 +14,7 @@
 window.BRAND = {
   name: 'W/B Software',
   // image: caminho do símbolo (deixe '' para usar o W/B desenhado em texto)
-  logo: { image: 'assets/logo-wb.png', left: 'W', right: 'B', word: 'W/B Software', font: 'Montserrat', weight: 800 },
+  logo: { image: 'assets/logo-wb-nav.webp', left: 'W', right: 'B', word: 'W/B Software', font: 'Montserrat', weight: 800 },
   tagline: 'Estúdio de engenharia de software',
   status: 'Agenda aberta para novos projetos',
 
@@ -22,11 +22,7 @@ window.BRAND = {
     email: 'wb-software@outlook.com',
     whatsapp: '5551995163495' // só números, com DDI e DDD
   },
-  social: [
-    { label: 'LinkedIn', url: '#' },
-    { label: 'Instagram', url: '#' },
-    { label: 'GitHub', url: '#' }
-  ],
+  social: [], // { label: 'Nome da rede', url: 'https://…' }
 
   showPanel: true,
   theme: 'tech',
@@ -38,7 +34,7 @@ window.BRAND = {
       displayWeight: 800, displayTracking: '-0.045em', emStyle: 'normal',
       radiusBtn: '10px', radiusCard: '10px',
       colors: {
-        bg: '#070708', fg: '#F2F2EE', muted: '#A3A3A0', faint: '#6B6B67',
+        bg: '#070708', fg: '#F2F2EE', muted: '#A3A3A0', faint: '#7D7D79',
         line: '#1E1E1F', line2: '#333335', surface: '#141415', surface2: '#262628',
         accent: '#B4F23A', onAccent: '#0A0A0A'
       }
@@ -49,7 +45,7 @@ window.BRAND = {
       displayWeight: 400, displayTracking: '-0.03em', emStyle: 'italic',
       radiusBtn: '999px', radiusCard: '6px',
       colors: {
-        bg: '#0E0E0C', fg: '#EDEAE4', muted: '#A8A49C', faint: '#6F6B63',
+        bg: '#0E0E0C', fg: '#EDEAE4', muted: '#A8A49C', faint: '#817D75',
         line: '#22221F', line2: '#34332F', surface: '#161614', surface2: '#2A2A26',
         accent: '#B4F23A', onAccent: '#0E0E0C'
       }
@@ -60,9 +56,9 @@ window.BRAND = {
       displayWeight: 600, displayTracking: '-0.045em', emStyle: 'normal',
       radiusBtn: '8px', radiusCard: '8px',
       colors: {
-        bg: '#F4F3EF', fg: '#121211', muted: '#55534D', faint: '#7D7B75',
+        bg: '#F4F3EF', fg: '#121211', muted: '#55534D', faint: '#6C6A65',
         line: '#E0DED8', line2: '#CBC8C0', surface: '#FFFFFF', surface2: '#E9E7E1',
-        accent: '#4D7C0F', onAccent: '#FFFFFF'
+        accent: '#48740F', onAccent: '#FFFFFF'
       }
     }
   },

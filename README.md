@@ -1,29 +1,22 @@
 # W/B Software — site (direção "Eixo")
 
-Site estático, sem build: HTML, CSS e JavaScript puro.
+Site estático em HTML, CSS e JavaScript puro, publicado pelo GitHub Pages em [wbsoftware.com.br](https://wbsoftware.com.br/).
 
-- **Local:** `npx serve .`
-- **Publicar:** `npx vercel`
+Para testar localmente, execute `python -m http.server 8000` na raiz do repositório e acesse `http://localhost:8000/`.
 
 | Arquivo | O que editar |
 |---|---|
-| `brand.config.js` | **Identidade visual**: nome, logo, contato, redes, temas (fontes, cores, cantos), cores do painel, `showPanel` |
-| `site.js` | **Conteúdo**: cases, telas, fluxos, trabalhos, serviços (camadas), etapas, stack. Fica tudo no objeto `DATA`, no topo do arquivo |
-| `index.html` | Estrutura e textos fixos (títulos e parágrafos dos cases, sobre, contato) |
-| `styles.css` | Layout e movimento. Todas as cores e fontes vêm de variáveis (`--bg`, `--fg`, `--a`, `--font-display`…) |
-| `boot.js` / `brand.js` | Aplicam o tema e controlam o painel da engrenagem (não precisa mexer) |
+| `index.html` | Conteúdo, links, telas dos cases, metadados e dados estruturados |
+| `brand.config.js` | Identidade visual, contato, redes sociais, temas e disponibilidade do painel |
+| `styles.css` | Layout, estilos do tema padrão e movimento |
+| `boot.js` / `brand.js` | Aplicação das preferências de marca, fontes e controles do painel |
+| `site.js` | Abas dos cases, galeria horizontal, índice e animações de rolagem |
+| `robots.txt` / `sitemap.xml` | Rastreamento e URL pública da página |
 
-Para trocar o estilo, use a engrenagem no canto. Quando gostar do resultado, clique em "Copiar configuração atual" e cole no `brand.config.js`.
+Ao alterar o nome, logo ou contato da marca, atualize também seus equivalentes em `index.html` para manter as informações coerentes no HTML inicial e nos dados estruturados.
 
-Para colocar no ar sem a engrenagem, troque `showPanel` para `false`.
+A engrenagem permite testar temas, cores e fontes. Para reutilizar uma combinação, clique em "Copiar configuração atual" e aplique os valores em `brand.config.js`. Para esconder a engrenagem, defina `showPanel` como `false`.
 
 ## Movimento
 
-O site anima pouco e só onde ajuda a leitura:
-
-- A barra do hero se desenha uma vez, a partir do centro.
-- As seções entram uma vez, com leve desfoque.
-- As imagens se revelam de baixo para cima.
-- O índice dos cases acompanha o capítulo em leitura.
-
-Tudo usa apenas `transform`, `opacity` e `clip-path`. Com `prefers-reduced-motion`, sobram só fades curtos.
+A abertura aparece com texto e imagem visíveis desde a primeira pintura. As seções abaixo da abertura têm uma transição curta ao entrar na tela. O índice acompanha o case em leitura. A preferência por movimento reduzido desativa as entradas e a rolagem animada da galeria.
