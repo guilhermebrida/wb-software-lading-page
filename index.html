@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W/B Software</title>
+<meta name="description" content="Sistemas web, SaaS, APIs, automações e IoT. Do firmware à interface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="brand-fonts" rel="stylesheet" href="">
+<link rel="stylesheet" href="styles.css">
+<script src="brand.config.js"></script>
+<script src="boot.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a href="#top" class="logo" aria-label="Página inicial"><span data-brand="logo"></span></a>
+  <nav class="nav-links" aria-label="Seções">
+    <a href="#cases">Cases</a><a href="#trabalhos">Trabalhos</a><a href="#camadas">Serviços</a><a href="#sobre">Sobre</a>
+  </nav>
+  <a class="btn btn-sm" href="#contato">Iniciar projeto</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero2">
+  <div class="hero2-copy">
+    <p class="kicker in-load" style="--d:0ms"><i aria-hidden="true"></i>Engenharia de software</p>
+    <h1 class="hero2-title">
+      <span class="in-load" style="--d:120ms">Software</span>
+      <span class="in-load" style="--d:240ms">sob <em>medida.</em></span>
+    </h1>
+    <p class="hero2-sub in-load" style="--d:380ms">A <span data-brand="name"></span> desenvolve sistemas, integra plataformas e automatiza processos, da interface aos dispositivos em campo.</p>
+    <div class="hero2-cta in-load" style="--d:460ms">
+      <a class="btn btn-lg" href="#contato">Conversar sobre um projeto <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="#cases">Ver cases <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <figure class="hero2-art" aria-hidden="true"><img src="assets/hero-w.webp" alt=""></figure>
+</section>
+
+<!-- CASES: índice fixo + capítulos -->
+<section id="cases" class="cases">
+  <aside class="case-index" aria-label="Índice de cases">
+    <p class="eyebrow">Cases</p>
+    <ol id="case-index"></ol>
+    <span class="case-indicator" aria-hidden="true"></span>
+  </aside>
+  <div class="case-chapters">
+
+    <article class="chapter" id="intellicare">
+      <header class="ch-head rv">
+        <p class="eyebrow">Saúde · cliente</p>
+        <h2>IntelliCare</h2>
+        <p class="lede">Plataforma feita para um médico organizar a agenda de pacientes e automatizar todo o acompanhamento por WhatsApp, do lembrete da consulta ao retorno meses depois.</p>
+      </header>
+      <div class="viewer rv" data-viewer="intellicare"></div>
+      <div class="ic-grid">
+        <div class="rv">
+          <h3>9 fluxos de mensagem, no número do próprio médico</h3>
+          <p class="muted">As mensagens saem sozinhas com base na data da consulta e na periodicidade de retorno de cada paciente. O WhatsApp é conectado por QR Code, sem trocar de linha.</p>
+          <div class="chat" aria-label="Exemplo de conversa automática">
+            <p class="bubble in">Olá, Maria! Passando para confirmar sua consulta de quinta-feira. Podemos contar com você?</p>
+            <p class="bubble out">Confirmado, estarei lá.</p>
+            <p class="bubble in">Sua consulta é às 14h, te espero lá!</p>
+          </div>
+        </div>
+        <ol class="flows rv" id="flows"></ol>
+      </div>
+      <ul class="facts rv" id="ic-facts"></ul>
+      <p class="stack-line rv">React · Node.js · TypeScript · API REST · Docker · WhatsApp · IA</p>
+    </article>
+
+    <article class="chapter" id="marykay">
+      <header class="ch-head rv">
+        <p class="eyebrow">Vendas diretas · cliente</p>
+        <h2>Finanças de uma consultora Mary Kay</h2>
+        <p class="lede">Quem vende direto vive de parcelas, margens pequenas e anotações soltas. Construímos uma plataforma com a identidade da marca para a consultora ver, num relance, quanto vendeu, quanto lucrou e quanto ainda tem a receber.</p>
+      </header>
+      <div class="viewer rv" data-viewer="marykay"></div>
+      <ul class="facts rv" id="mk-facts"></ul>
+      <p class="stack-line rv">Next.js · TypeScript · Clerk · Stripe · IA</p>
+    </article>
+
+    <article class="chapter" id="autoconfig">
+      <header class="ch-head rv">
+        <p class="eyebrow">Indústria · IoT</p>
+        <h2>Autoconfiguração remota de dispositivos embarcados</h2>
+        <p class="lede">A configuração de cada equipamento era feita à mão: cabo serial, um dispositivo por vez e planilha preenchida no braço. Transformamos isso num processo remoto, paralelo e sem erro humano.</p>
+      </header>
+      <div class="before-after rv">
+        <div><p class="eyebrow faint">Antes</p><p>Cabo serial, um dispositivo de cada vez, configurações anotadas em planilha.</p></div>
+        <div class="after"><p class="eyebrow">Depois</p><p>Vários dispositivos configurados em paralelo pela rede, com progresso e status em tempo real.</p></div>
+      </div>
+      <figure class="frame clip"><img src="assets/autoconfig-dashboard.webp" alt="Dashboard de configuração de equipamentos" loading="lazy"></figure>
+      <ol class="pipeline rv" id="pipeline" aria-label="Arquitetura"></ol>
+      <p class="stack-line rv">Kotlin · UDP · Redis · PostgreSQL · Next.js · TypeScript · Tailwind · shadcn/ui</p>
+    </article>
+
+  </div>
+</section>
+
+<!-- TRABALHOS: galeria horizontal -->
+<section id="trabalhos" class="works">
+  <div class="works-head">
+    <h2 class="rv">Mais trabalhos</h2>
+    <div class="works-nav">
+      <button class="icon-btn" type="button" data-scroll="-1" aria-label="Trabalho anterior">←</button>
+      <button class="icon-btn" type="button" data-scroll="1" aria-label="Próximo trabalho">→</button>
+    </div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Galeria de trabalhos"></div>
+</section>
+
+<!-- SERVIÇOS como camadas da stack -->
+<section id="camadas" class="layers">
+  <div class="layers-head">
+    <p class="eyebrow rv">Serviços</p>
+    <h2 class="rv">Um time enxuto, <em>a stack inteira.</em></h2>
+    <p class="muted rv">Do dispositivo no chão de fábrica à tela do cliente final: cada camada feita pelas mesmas mãos.</p>
+  </div>
+  <ol class="layer-list" id="layers"></ol>
+</section>
+
+<!-- PROCESSO -->
+<section class="process">
+  <h2 class="rv">Menos reuniões. <em>Mais entregas.</em></h2>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <h2 class="rv">Engenharia de verdade, <em>do protocolo ao produto.</em></h2>
+  <div>
+    <p class="rv big"><span data-brand="name"></span> desenvolve software sob medida para empresas que precisam de mais do que um site bonito: sistemas que organizam a operação, automatizam processos e conversam com o mundo físico.</p>
+    <p class="rv muted">Atuamos de ponta a ponta, de gateways de comunicação para dispositivos embarcados a painéis web, integrações com WhatsApp, pagamentos e IA, e entregamos código que continua rápido e seguro depois do lançamento.</p>
+    <ul class="chips rv" id="chips"></ul>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTATO: campo de cor da marca -->
+<section id="contato" class="contact">
+  <div class="contact-inner">
+    <h2 class="rv">Tem um projeto<br>em mente?</h2>
+    <div class="contact-row rv">
+      <a class="btn btn-inv" data-brand="email"><span data-brand="email-text"></span> <span aria-hidden="true">→</span></a>
+      <a class="btn btn-inv-ghost" data-brand="whatsapp">WhatsApp</a>
+    </div>
+    <p class="rv contact-note">Resposta em até 24h · Atendemos todo o Brasil, remoto</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>© <span data-brand="year"></span> <span data-brand="name"></span></span>
+  <div class="foot-links" data-brand="social"></div>
+  <a href="#top">Voltar ao topo ↑</a>
+</footer>
+
+<button id="brand-toggle" class="palette-toggle" type="button" aria-label="Personalizar identidade visual" aria-expanded="false" aria-controls="brand-panel">
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.8.5 1.8 3 0 3.5a1.7 1.7 0 0 0-1 2.5c.9 1.6-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1.1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1.1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1-2.5c-1.8-.5-1.8-3 0-3.5a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg>
+</button>
+<div id="brand-panel" class="palette-panel" role="dialog" aria-label="Identidade visual" data-open="false">
+  <div class="palette-head"><span>Identidade visual</span><button id="brand-reset" type="button" class="palette-reset">Restaurar</button></div>
+  <p class="palette-label">Estilo</p>
+  <div id="brand-themes" class="theme-options"></div>
+  <p class="palette-label">Cor de destaque</p>
+  <div id="brand-accents" class="palette-swatches"></div>
+  <label class="palette-custom">Personalizada <input id="brand-custom" type="color" value="#B4F23A"></label>
+  <p class="palette-label">Fonte dos títulos</p>
+  <select id="brand-font" class="brand-select" aria-label="Fonte dos títulos"></select>
+  <button id="brand-export" type="button" class="brand-export">Copiar configuração atual</button>
+  <p id="brand-export-out" class="brand-export-out" aria-live="polite"></p>
+</div>
+
+<script src="brand.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
