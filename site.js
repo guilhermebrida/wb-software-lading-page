@@ -1,3 +1,5 @@
+import { initAnalytics, track } from './analytics.js';
+
 {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -6,7 +8,18 @@
     const tabs = [...tabList.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
 
-    function select(index) {
+    let selected = 0;
+
+    function select(index, direction) {
+      if (index !== selected && direction) {
+        track('carousel_navigation', {
+          project_name: viewer.closest('.chapter').id,
+          section_name: 'cases',
+          navigation_direction: direction,
+          slide_index: index + 1
+        });
+      }
+      selected = index;
       tabs.forEach((tab, i) => {
         const active = i === index;
         tab.setAttribute('aria-selected', active);
@@ -18,7 +31,7 @@
     }
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('click', () => select(index, index < selected ? 'previous' : 'next'));
       tab.addEventListener('keydown', (event) => {
         let next;
         switch (event.key) {
@@ -29,7 +42,8 @@
           default: return;
         }
         event.preventDefault();
-        select(next);
+        const direction = ['ArrowLeft', 'Home'].includes(event.key) ? 'previous' : 'next';
+        select(next, direction);
         tabs[next].focus();
       });
     });
@@ -56,6 +70,50 @@
     event.preventDefault();
     scrollWorks(event.key === 'ArrowRight' ? 1 : -1);
   });
+
+  const cards = [...reel.querySelectorAll('.work')];
+
+  function activeCardIndex() {
+    const scrollLeft = reel.scrollLeft;
+    const firstLeft = cards[0].getBoundingClientRect().left;
+    const maxScroll = reel.scrollWidth - reel.clientWidth;
+    let nearest = 0;
+    let distance = Infinity;
+    cards.forEach((card, index) => {
+      const snap = Math.min(maxScroll, card.getBoundingClientRect().left - firstLeft);
+      const difference = Math.abs(snap - scrollLeft);
+      if (difference < distance) {
+        nearest = index;
+        distance = difference;
+      }
+    });
+    return nearest;
+  }
+
+  let activeCard = activeCardIndex();
+  let settleTimer;
+
+  function trackReelPosition() {
+    const next = activeCardIndex();
+    if (next === activeCard) return;
+    const project = cards[next].dataset.analyticsProject;
+    track('carousel_navigation', {
+      section_name: 'trabalhos',
+      navigation_direction: next < activeCard ? 'previous' : 'next',
+      slide_index: next + 1,
+      project_name: project
+    });
+    activeCard = next;
+  }
+
+  if ('onscrollend' in reel) {
+    reel.addEventListener('scrollend', trackReelPosition);
+  } else {
+    reel.addEventListener('scroll', () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(trackReelPosition, 180);
+    }, { passive: true });
+  }
 
   if ('IntersectionObserver' in window) {
     if (!motion.matches) {
@@ -96,3 +154,5 @@
     mark(current.dataset.case);
   }
 }
+
+initAnalytics();
